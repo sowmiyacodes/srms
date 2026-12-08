@@ -116,6 +116,14 @@ exports.login = async (req, res) => {
 
         }
 
+
+        if (data.account_status !== "active") {
+    return res.status(403).json({
+        success: false,
+        message: "Your account is not active."
+    });
+}
+
         const isMatch = await bcrypt.compare(
             password,
             data.password
@@ -138,6 +146,7 @@ exports.login = async (req, res) => {
             {
                 userId: data.id,
                 staffId: data.staff_id,
+                studentId: data.student_id,
                 role: data.role
             },
 
@@ -162,6 +171,8 @@ exports.login = async (req, res) => {
                 id: data.id,
 
                 staffId: data.staff_id,
+
+                studentId: data.student_id,
 
                 full_name: data.full_name,
 

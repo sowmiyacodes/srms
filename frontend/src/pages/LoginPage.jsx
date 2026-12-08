@@ -8,6 +8,7 @@ import {
   ShieldCheck,
   UserCheck,
   Building2,
+  GraduationCap,
 } from "lucide-react";
 import { authApi } from "../api/auth.api.js";
 
@@ -40,6 +41,11 @@ try {
   if (!data.success) {
     throw new Error(data.message || "Login failed");
   }
+
+
+  if (role === "student" && data.user.role !== "student") {
+  throw new Error("Please use a student account.");
+}
 
   // Prevent logging into the wrong portal
   if (role === "faculty" && data.user.role !== "faculty") {
@@ -74,21 +80,25 @@ try {
 }
   };
 
-  const headerTitle =
-    role === "admin"
-      ? "Administrator Login"
-      : role === "hod"
-      ? "HOD Login"
-      : "Faculty Advisor Login";
+const headerTitle =
+  role === "student"
+    ? "Student Login"
+    : role === "admin"
+    ? "Administrator Login"
+    : role === "hod"
+    ? "HOD Login"
+    : "Faculty Advisor Login";
 
   const headerIcon =
-    role === "admin" ? (
-      <ShieldCheck className="h-7 w-7" />
-    ) : role === "hod" ? (
-      <Building2 className="h-7 w-7" />
-    ) : (
-      <UserCheck className="h-7 w-7" />
-    );
+  role === "student" ? (
+    <GraduationCap className="h-7 w-7" />
+  ) : role === "admin" ? (
+    <ShieldCheck className="h-7 w-7" />
+  ) : role === "hod" ? (
+    <Building2 className="h-7 w-7" />
+  ) : (
+    <UserCheck className="h-7 w-7" />
+  );
 
   const headerStyle =
     role === "admin"
@@ -103,6 +113,8 @@ try {
       : role === "hod"
       ? "bg-purple-600 hover:bg-purple-700"
       : "bg-blue-600 hover:bg-blue-700";
+
+
 
   return (
     <div className="relative min-h-screen flex items-center justify-center p-4 overflow-hidden">

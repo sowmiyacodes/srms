@@ -43,6 +43,8 @@ function authenticate(req, res, next) {
 
             staffId: decoded.staffId,
 
+            studentId: decoded.studentId,
+            
             role: decoded.role
 
         };

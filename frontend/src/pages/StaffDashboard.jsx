@@ -9,6 +9,7 @@ import {
 
 import { studentApi } from '../api/student.api.js';
 import useDebounce from '../hooks/useDebounce.js';
+import { Link } from "react-router-dom";
 
 import DashboardHeader from '../components/layout/DashboardHeader.jsx';
 import StatCard from '../components/dashboard/StatCard.jsx';
@@ -194,6 +195,17 @@ export default function StaffDashboard({ staffUser, currentUser, onLogout }) {  
 
       {/* Dashboard Header */} 
       <DashboardHeader user={staffUser} onLogout={onLogout} />
+
+
+<div className="mx-6 mt-4 flex justify-end">
+    <Link
+        to="/staff/change-requests"
+        className="inline-flex items-center gap-2 rounded-lg bg-brand-primary px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-primary-dark"
+    >
+        <FileText size={17} />
+        Student Change Requests
+    </Link>
+</div>
 
       {/* Advisory Notice Banner */}
       <div className="mx-6 mt-5 px-4 py-3 bg-amber-50 border border-amber-200 rounded-xl flex items-center gap-3 text-sm text-amber-800">

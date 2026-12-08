@@ -1,6 +1,7 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import {
+  FileEdit,
   GraduationCap,
   Users,
   BookOpen,
@@ -29,6 +30,13 @@ const modules = [
     icon: BookOpen,
     path: "/hod/academics",
   },
+  {
+  title: "Student Change Requests",
+  description:
+    "Review student requests for corrections to personal information and approve or reject submitted changes.",
+  icon: FileEdit,
+  path: "/staff/change-requests",
+},
 ];
 
 const HODHomePage = () => {

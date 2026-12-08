@@ -27,8 +27,40 @@ export const studentApi = {
             }
         }
     );
-
     return response.data;
 },
+
+     getMyProfile: async () => {
+    return api.get("/v1/students/me");
+},
+
+getMyAcademics: async () => {
+    return api.get("/v1/students/me/academics");
+}
+,
+
+
+submitChangeRequest: async (data) => {
+    return api.post("/v1/students/me/change-requests", data);
+},
+
+getMyChangeRequests: async () => {
+    return api.get("/v1/students/me/change-requests");
+}
+
+,
+
+getChangeRequests: async (status = "PENDING") => {
+    return api.get("/v1/students/change-requests", {
+        params: status ? { status } : {},
+    });
+},
+
+reviewChangeRequest: async (requestId, data) => {
+    return api.patch(
+        `/v1/students/change-requests/${requestId}/review`,
+        data
+    );
+}
 
 };

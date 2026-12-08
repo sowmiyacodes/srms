@@ -48,7 +48,33 @@ export default function LandingPage({ onSelectPortal }) {
         </div>
 
         {/* Portals Grid */}
-        <div className="grid md:grid-cols-3 gap-6 max-w-6xl w-full px-4 animate-slide-up">
+        <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-6 max-w-6xl w-full px-4 animate-slide-up">
+
+          <div
+  onClick={() => onSelectPortal("student")}
+  className="group relative cursor-pointer glass-panel rounded-2xl p-8 hover:bg-slate-900/80 transition-all duration-300 border border-slate-700/50 hover:border-slate-500/80 hover:shadow-2xl hover:-translate-y-1.5 flex flex-col justify-between"
+>
+  <div className="absolute top-0 right-0 w-24 h-24 bg-emerald-500/10 rounded-bl-full group-hover:bg-emerald-500/20 transition-all" />
+
+  <div className="relative">
+    <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-400">
+      <GraduationCap size={30} />
+    </div>
+
+    <h3 className="text-xl font-bold text-white">
+      Student Portal
+    </h3>
+
+    <p className="mt-2 text-sm leading-relaxed text-slate-400">
+      Access your personal profile and academic information.
+    </p>
+  </div>
+
+  <div className="mt-7 flex items-center justify-between text-sm font-semibold text-emerald-400">
+    <span>Student Login</span>
+    <span className="transition-transform group-hover:translate-x-1">→</span>
+  </div>
+</div>  
 
           {/* Staff Login Card */}
           <div

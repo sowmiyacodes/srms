@@ -13,6 +13,10 @@ import AdminDashboard from "./pages/AdminDashboard.jsx";
 import StaffDashboard from "./pages/StaffDashboard.jsx";
 import HODHomePage from "./pages/HODHomePage.jsx";
 import StaffManagement from "./pages/StaffManagement.jsx";
+import StudentDashboard from "./pages/StudentDashboard.jsx";
+import StudentAcademicDashboard from "./pages/StudentAcademicDashboard";
+import StudentChangeRequests from "./pages/StudentChangeRequests";
+import StaffChangeRequests from "./pages/StaffChangeRequests.jsx";
 
 export default function App() {
   const navigate = useNavigate();
@@ -43,10 +47,13 @@ const handleSelectPortal = (role) => {
     navigate("/stafflogin");
   } else if (role === "hod") {
     navigate("/hodlogin");
+  } else if (role === "student") {
+    navigate("/studentlogin");
   } else {
     navigate("/adminlogin");
   }
 };
+
 
   const handleGoToRegister = () => {
     navigate("/staffregister");
@@ -70,13 +77,17 @@ const handleBackToLogin = () => {
   const handleLogin = (user) => {
     setCurrentUser(user);
 
+    if(user.role==="student"){
+      navigate("/studentdashboard");
+    }
     // Both HOD and Admin enter the same HOD Home Page
-    if (user.role === "hod" || user.role === "admin") {
+    else if (user.role === "hod" || user.role === "admin") {
       navigate("/hod");
     } else {
       navigate("/staffdashboard");
     }
   };
+
 
   // Logout handler
   const handleLogout = () => {
@@ -142,6 +153,59 @@ const handleBackToLogin = () => {
         }
       />
 
+<Route
+  path="/studentlogin"
+  element={
+    <LoginPage
+      role="student"
+      onLogin={handleLogin}
+      onBack={handleBackToLanding}
+    />
+  }
+/>
+
+<Route
+  path="/studentdashboard"
+  element={
+    currentUser?.role === "student" ? (
+      <StudentDashboard
+        currentUser={currentUser}
+        onLogout={handleLogout}
+      />
+    ) : (
+      <Navigate to="/studentlogin" replace />
+    )
+  }
+/>
+
+<Route
+    path="/studentdashboard/academics"
+    element={
+        currentUser?.role === "student" ? (
+            <StudentAcademicDashboard
+                currentUser={currentUser}
+                onLogout={handleLogout}
+            />
+        ) : (
+            <Navigate to="/studentlogin" replace />
+        )
+    }
+/>
+
+<Route
+    path="/studentdashboard/requests"
+    element={
+        currentUser?.role === "student" ? (
+            <StudentChangeRequests
+                currentUser={currentUser}
+                onLogout={handleLogout}
+            />
+        ) : (
+            <Navigate to="/studentlogin" replace />
+        )
+    }
+/>
+
       {/* Staff Register */}
       <Route
         path="/staffregister"
@@ -153,6 +217,19 @@ const handleBackToLogin = () => {
         }
       />
 
+<Route
+    path="/staff/change-requests"
+    element={
+        ["faculty", "hod", "admin"].includes(currentUser?.role) ? (
+            <StaffChangeRequests
+                currentUser={currentUser}
+                onLogout={handleLogout}
+            />
+        ) : (
+            <Navigate to="/stafflogin" replace />
+        )
+    }
+/>
       {/* HOD Home Page */}
 <Route
   path="/hod"
